@@ -17,6 +17,7 @@ async function load(entry, name) {
 const rules = await load("src/rules.ts", "rules");
 const colors = await load("src/colors.ts", "colors");
 const label = await load("src/label.ts", "label");
+const pattern = await load("src/tag-pattern.ts", "pattern");
 await load("src/main.ts", "main"); // 確認整個外掛能打包
 
 const S = rules.cloneDefaults();
@@ -126,6 +127,31 @@ t("屬性標籤：把名稱寫進 data-aizome-tag，沒變就不重寫", () => {
   assert.equal(pills[0].attrs["data-aizome-tag"], "project");
   assert.equal(pills[1].attrs["data-aizome-tag"], "idea");
   assert.equal(label.labelPills(root), 0);
+});
+
+t("編輯模式：找出一行裡的 #標籤，中文也可以", () => {
+  const names = (l) => pattern.findTags(l).map((x) => x.name);
+  assert.deepEqual(names("今天去 #抱石 和 #Daily，還有 #日記/2026。"), ["抱石", "Daily", "日記/2026"]);
+  assert.deepEqual(names("#project 開頭"), ["project"]);
+  assert.deepEqual(names("# 標題"), []);
+  assert.deepEqual(names("網址 https://a.com/#x 不算"), []);
+  assert.deepEqual(names("#123 純數字不算 #a1"), ["a1"]);
+  assert.deepEqual(names("（#讀書）"), ["讀書"]);
+  const [t] = pattern.findTags("x #抱石 y");
+  assert.equal(t.from, 2); assert.equal(t.to, 5);
+});
+
+t("閱讀模式：a.tag 標上名稱", () => {
+  const a = { attrs: {}, textContent: "#抱石", getAttribute(k) { return this.attrs[k] ?? null; }, setAttribute(k, v) { this.attrs[k] = v; }, querySelector: () => null };
+  assert.equal(label.labelReadingTags({ querySelectorAll: () => [a] }), 1);
+  assert.equal(a.attrs["data-aizome-tag"], "抱石");
+});
+
+t("中文標籤在編輯模式靠外掛標上的名稱比對，不靠 Obsidian 的 class", () => {
+  const css = rules.buildCss({ defaultColor: "#3E5C8A", propertyTags: true, rules: [{ names: "抱石", match: "prefix", color: "#4F7A3A" }] });
+  assert.ok(css.includes('[data-aizome-tag^="抱石" i] .cm-hashtag'));
+  assert.ok(css.includes('.cm-hashtag:has(> [data-aizome-tag^="抱石" i])'));
+  assert.ok(!css.includes("cm-tag-"));
 });
 
 console.log(`all tests passed: ${n}`);

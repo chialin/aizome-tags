@@ -1,3 +1,4 @@
+import { ATTR } from "./label";
 import { darkBackground, darkText, hoverBackground, mix, normalizeHex, softBackground } from "./colors";
 
 export type MatchMode = "prefix" | "contains";
@@ -89,18 +90,23 @@ export function cssString(s: string): string {
 const ON = "body.aizome-tags-on";
 const PROPERTY = '.metadata-property[data-property-key="tags" i]';
 
-/** 一個名稱在內文（閱讀模式）、編輯模式、屬性裡的選擇器。 */
+/**
+ * 一個名稱在內文（閱讀模式）、編輯模式、屬性裡的選擇器。
+ * 每一種寫法的優先程度都一樣（一個 class、一個屬性條件），規則的順序才算數。
+ */
 export function selectorsFor(name: string, match: MatchMode, propertyTags: boolean) {
   const q = (s: string) => cssString(s) + " i";
   const op = match === "prefix" ? "^=" : "*=";
-  const reading = `a.tag[href${op}${q("#" + name)}]`;
-  // 兩種比對方式都用兩個屬性條件，CSS 的優先程度才會一樣，順序才算數
-  const editing =
-    match === "prefix"
-      ? `.cm-hashtag[class*=${q("cm-tag-")}][class*=${q("cm-tag-" + name)}]`
-      : `.cm-hashtag[class*=${q("cm-tag-")}][class*=${q(name)}]`;
-  const property = propertyTags ? `${PROPERTY} .multi-select-pill[data-aizome-tag${op}${q(name)}]` : null;
-  return { inline: [reading, editing], property };
+  const attr = `[${ATTR}${op}${q(name)}]`;
+  const inline = [
+    `a.tag[href${op}${q("#" + name)}]`, // 閱讀模式（Obsidian 原本的連結）
+    `a.tag${attr}`, // 閱讀模式（外掛標上的名稱）
+    `${attr} .cm-hashtag`, // 編輯模式：外掛那層包在標籤外面
+    `.cm-hashtag${attr}`, // 編輯模式：兩層合在一起
+    `.cm-hashtag:has(> ${attr})`, // 編輯模式：外掛那層在裡面
+  ];
+  const property = propertyTags ? `${PROPERTY} .multi-select-pill${attr}` : null;
+  return { inline, property };
 }
 
 function inlineVars(color: string, dark: boolean): string {

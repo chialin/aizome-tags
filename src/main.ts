@@ -1,5 +1,6 @@
 import { Plugin, debounce } from "obsidian";
-import { ATTR, labelPills } from "./label";
+import { ATTR, labelPills, labelReadingTags } from "./label";
+import { tagEditorExtension } from "./editor";
 import { AizomeTagsSettings, buildCss, sanitizeSettings } from "./rules";
 import { AizomeTagsSettingTab } from "./settings-tab";
 
@@ -22,6 +23,10 @@ export default class AizomeTagsPlugin extends Plugin {
     this.applyCss();
 
     this.addSettingTab(new AizomeTagsSettingTab(this.app, this));
+    this.registerEditorExtension(tagEditorExtension);
+    this.registerMarkdownPostProcessor((el) => {
+      labelReadingTags(el);
+    });
 
     this.app.workspace.onLayoutReady(() => {
       labelPills(document);

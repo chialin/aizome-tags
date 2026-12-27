@@ -36,3 +36,18 @@ export function labelPills(root: RootLike): number {
   }
   return changed;
 }
+
+/** 閱讀模式的 #標籤：把名稱寫到 data-aizome-tag，中文標籤也能比對。 */
+export function labelReadingTags(root: RootLike): number {
+  const tags = root.querySelectorAll("a.tag");
+  let changed = 0;
+  for (let i = 0; i < tags.length; i++) {
+    const a = tags[i];
+    const name = (a.textContent ?? "").trim().replace(/^#/, "");
+    if (name && a.getAttribute(ATTR) !== name) {
+      a.setAttribute(ATTR, name);
+      changed++;
+    }
+  }
+  return changed;
+}

@@ -19,10 +19,6 @@ Obsidian 外掛：照自己定的規則幫標籤上色。內文裡的 `#標籤`�
 
 外掛只換顏色，標籤的形狀（圓角、內距）由 theme 決定。有暗色模式的 theme 時，外掛會自動用調亮的文字色和半透明底色。
 
-## 小提醒
-
-- 編輯模式裡，「名稱包含」如果填很短的字（例如 `end`、`tag`、`meta`），可能會讓不相干的標籤也被上色，因為 Obsidian 在編輯模式用的內部名稱裡就有這些字。閱讀模式和屬性不受影響。
-
 ## 安裝
 
 到 [Releases](https://github.com/chialin/aizome-tags/releases) 下載最新版的 `main.js`、`manifest.json`、`styles.css`，放到 vault 的 `.obsidian/plugins/aizome-tags/`，再到「設定 › 第三方外掛」開啟 Aizome Tags。
