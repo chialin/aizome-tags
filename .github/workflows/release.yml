@@ -1,0 +1,68 @@
+name: Release
+
+# 兩種觸發方式：
+# 1. 到 Actions › Release › Run workflow 按一下：用 manifest.json 的 version 當版本號建發佈版本
+# 2. 推一個和 version 一樣的 tag（例如 0.1.0）
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # 這個 repo 是 SHA-256 格式，actions/checkout 拿不到，改用 git 自己抓
+      - name: 取得程式碼
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 安裝
+        run: npm ci
+
+      - name: 測試
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: 讀版本號
+        id: version
+        run: echo "version=$(node -p "require('./manifest.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: 檢查 tag 和 manifest 版本一致
+        if: github.event_name == 'push'
+        run: |
+          if [ "${GITHUB_REF_NAME}" != "${{ steps.version.outputs.version }}" ]; then
+            echo "tag ${GITHUB_REF_NAME} 和 manifest.json 的 version ${{ steps.version.outputs.version }} 不一樣"
+            exit 1
+          fi
+
+      - name: 建發佈版本
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if gh release view "$VERSION" > /dev/null 2>&1; then
+            gh release upload "$VERSION" main.js manifest.json styles.css --clobber
+          else
+            gh release create "$VERSION" main.js manifest.json styles.css \
+              --target "${GITHUB_SHA}" \
+              --title "$VERSION" \
+              --notes "下載 main.js、manifest.json 和 styles.css，放到 vault 的 .obsidian/plugins/aizome-tags/。"
+          fi

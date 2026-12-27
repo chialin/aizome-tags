@@ -1,0 +1,19 @@
+{
+  "name": "aizome-tags",
+  "version": "0.1.0",
+  "description": "照自己定的規則幫標籤上色，屬性裡的標籤也可以",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "test": "node tests/run.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "esbuild": "^0.24.0",
+    "obsidian": "latest",
+    "postcss": "^8.5.35",
+    "typescript": "^5.6.0"
+  }
+}
