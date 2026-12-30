@@ -15,7 +15,7 @@ An Obsidian plugin that colors tags by rules you set. Tags in reading view, in t
 - **Light and dark mode:** pick one color and the plugin works out the background and the dark mode shades.
 - **Leaves your notes alone:** it only changes how tags look, and it sends nothing to the internet.
 
-Needs Obsidian 1.5.0 or later. Works on desktop and mobile. The settings page is in Traditional Chinese; the table under [Usage](#usage) explains each label.
+Needs Obsidian 1.5.0 or later. Works on desktop and mobile. The settings page follows Obsidian's language: Traditional Chinese when Obsidian is in Chinese, English for every other language.
 
 ## Install
 
@@ -31,27 +31,17 @@ To update, replace the three files with the ones from the new release. Your rule
 
 Open **Settings › Aizome Tags**:
 
-![The settings page with the four example rules and a preview](docs/images/settings.png)
-
-| Label | Meaning |
-| --- | --- |
-| 預設色 | Default color, for tags that match no rule |
-| 屬性裡的標籤也套用顏色 | Color tags in Properties too |
-| 標籤名稱 | Tag names |
-| 比對方式 | Match mode: 開頭是 (starts with) or 名稱包含 (contains) |
-| 顏色 | Color |
-| ＋ 新增規則 | Add a rule |
-| 還原預設規則 | Restore the example rules. Click twice; your own rules are removed |
-| 預覽 | Preview |
+![The settings page with the four example rules and a preview](docs/images/settings-en.png)
 
 - **One rule per row**: enter tag names (no `#`, separate several with commas), pick a match mode, and click the color to choose a swatch.
 - **Match modes**
   - Starts with: `project` matches `#project`, `#project/work` and `#projects`, but not `#my-project`.
   - Contains: `idea` matches `#idea`, `#book-idea` and `#ideas`.
 - **Rules are checked from top to bottom**, and the first match wins. Use the arrows on the right to reorder them. Tags that match no rule use the default color at the top right.
-- **Eight swatches**: Washi blue, Terracotta, Wisteria, Bamboo, Young grass, Amber, Sakura and Ink gray. Click **自訂…** (Custom) to pick any color or type a hex code; the light background is worked out for you.
+- **Eight swatches**: Washi blue, Terracotta, Wisteria, Bamboo, Young grass, Amber, Sakura and Ink gray. Click the color, then use **Custom…** to pick any color or type a hex code; the light background is worked out for you.
 - **Color tags in Properties too**: when on, the tags in a note's Properties follow the same rules.
 - The preview at the bottom updates as you edit. Matching ignores case and works for Chinese and Japanese tags.
+- **Restore example rules**: click twice; your own rules are removed.
 
 The plugin starts with these example rules. Rename, recolor or delete them as you like:
 
@@ -86,7 +76,7 @@ npm run dev    # rebuild on change
 npm test
 ```
 
-The code is in `src/`: `rules.ts` (rules, matching, CSS output), `colors.ts` (swatches, light backgrounds), `label.ts` (labels tag names in reading view and Properties), `editor.ts` and `tag-pattern.ts` (find tags in the editor), `settings-tab.ts` (settings tab) and `main.ts`.
+The code is in `src/`: `rules.ts` (rules, matching, CSS output), `colors.ts` (swatches, light backgrounds), `label.ts` (labels tag names in reading view and Properties), `editor.ts` and `tag-pattern.ts` (find tags in the editor), `settings-tab.ts` (settings tab), `i18n.ts` (settings text in English and Traditional Chinese) and `main.ts`.
 
 ## Feedback and license
 
@@ -111,7 +101,7 @@ Obsidian 外掛：照自己定的規則幫標籤上色。內文裡的 `#標籤`�
 - **亮色和暗色模式都有：** 只要挑一個顏色，底色和暗色模式的顏色會自動算好。
 - **不動筆記內容：** 只改標籤的外觀，也不會傳送任何資料。
 
-需要 Obsidian 1.5.0 以上，桌面和手機都能用。設定頁是繁體中文。
+需要 Obsidian 1.5.0 以上，桌面和手機都能用。設定頁跟著 Obsidian 的語言：中文介面顯示繁體中文，其他語言顯示英文。
 
 ### 安裝
 
@@ -172,7 +162,7 @@ npm run dev    # 改了會自動重新 build
 npm test
 ```
 
-程式在 `src/`：`rules.ts`（規則、比對、產生 CSS）、`colors.ts`（色票、淡底色）、`label.ts`（幫閱讀模式和屬性裡的標籤標上名稱）、`editor.ts`、`tag-pattern.ts`（編輯模式找出標籤）、`settings-tab.ts`（設定頁）、`main.ts`。
+程式在 `src/`：`rules.ts`（規則、比對、產生 CSS）、`colors.ts`（色票、淡底色）、`label.ts`（幫閱讀模式和屬性裡的標籤標上名稱）、`editor.ts`、`tag-pattern.ts`（編輯模式找出標籤）、`settings-tab.ts`（設定頁）、`i18n.ts`（設定頁的中英文文字）、`main.ts`。
 
 ### 回報問題與授權
 
