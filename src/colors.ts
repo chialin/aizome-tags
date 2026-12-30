@@ -1,19 +1,22 @@
 /** 色票：設計稿的 8 色。bg 是淡底色（設計稿挑好的），沒寫的用 softBackground 自動算。 */
+export type SwatchId = "washi" | "terracotta" | "wisteria" | "bamboo" | "grass" | "amber" | "sakura" | "ink";
+
 export interface Swatch {
-  name: string;
+  /** The display name for each language is in i18n.ts. */
+  id: SwatchId;
   color: string;
   bg?: string;
 }
 
 export const PALETTE: Swatch[] = [
-  { name: "和紙藍", color: "#3E5C8A", bg: "#E6ECF5" },
-  { name: "赤土", color: "#A0522D", bg: "#F5E8E0" },
-  { name: "藤紫", color: "#6A4C9C", bg: "#ECE7F4" },
-  { name: "青竹", color: "#276E6F", bg: "#E2EFEE" },
-  { name: "若草", color: "#4F7A3A", bg: "#E8F0E1" },
-  { name: "琥珀", color: "#9A6B14" },
-  { name: "櫻", color: "#A8475E" },
-  { name: "墨灰", color: "#5E5A54" },
+  { id: "washi", color: "#3E5C8A", bg: "#E6ECF5" },
+  { id: "terracotta", color: "#A0522D", bg: "#F5E8E0" },
+  { id: "wisteria", color: "#6A4C9C", bg: "#ECE7F4" },
+  { id: "bamboo", color: "#276E6F", bg: "#E2EFEE" },
+  { id: "grass", color: "#4F7A3A", bg: "#E8F0E1" },
+  { id: "amber", color: "#9A6B14" },
+  { id: "sakura", color: "#A8475E" },
+  { id: "ink", color: "#5E5A54" },
 ];
 
 /** 把 #abc、#aabbcc、aabbcc 變成標準的 #AABBCC；看不懂就回傳 null。 */
@@ -63,7 +66,7 @@ export function darkBackground(hex: string, alpha = 0.22): string {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
-export function swatchName(hex: string): string | null {
+export function swatchId(hex: string): SwatchId | null {
   const n = normalizeHex(hex);
-  return PALETTE.find((s) => s.color === n)?.name ?? null;
+  return PALETTE.find((s) => s.color === n)?.id ?? null;
 }

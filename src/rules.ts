@@ -18,10 +18,7 @@ export interface AizomeTagsSettings {
   rules: TagRule[];
 }
 
-export const MATCH_LABELS: Record<MatchMode, string> = {
-  prefix: "開頭是",
-  contains: "名稱包含",
-};
+export const MATCH_MODES: MatchMode[] = ["prefix", "contains"];
 
 /** 預設規則：通用的範例，裝好後照自己的標籤改。 */
 export const DEFAULT_SETTINGS: AizomeTagsSettings = {
