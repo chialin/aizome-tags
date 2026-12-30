@@ -1,3 +1,3 @@
 class Plugin {}
 class PluginSettingTab {}
-module.exports = { Plugin, PluginSettingTab, setIcon() {}, debounce: (fn) => fn };
+module.exports = { Plugin, PluginSettingTab, setIcon() {}, moment: { locale: () => "en" }, debounce: (fn) => fn };

@@ -1,7 +1,7 @@
 {
   "id": "aizome-tags",
   "name": "Aizome Tags",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "minAppVersion": "1.5.0",
   "description": "Color tags by your own rules, in notes and in Properties.",
   "author": "chialin",

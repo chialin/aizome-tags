@@ -17,6 +17,7 @@ async function load(entry, name) {
 const rules = await load("src/rules.ts", "rules");
 const colors = await load("src/colors.ts", "colors");
 const label = await load("src/label.ts", "label");
+const i18n = await load("src/i18n.ts", "i18n");
 const pattern = await load("src/tag-pattern.ts", "pattern");
 await load("src/main.ts", "main"); // 確認整個外掛能打包
 
@@ -152,6 +153,21 @@ t("中文標籤在編輯模式靠外掛標上的名稱比對，不靠 Obsidian �
   assert.ok(css.includes('[data-aizome-tag^="抱石" i] .cm-hashtag'));
   assert.ok(css.includes('.cm-hashtag:has(> [data-aizome-tag^="抱石" i])'));
   assert.ok(!css.includes("cm-tag-"));
+});
+
+t("Settings language: Chinese locales get Traditional Chinese, everything else English", () => {
+  for (const l of ["zh-TW", "zh-tw", "zh", "zh-cn"]) assert.equal(i18n.stringsFor(l), i18n.ZH_TW);
+  for (const l of ["en", "ja", "de", "", "zhx"]) assert.equal(i18n.stringsFor(l), i18n.EN);
+});
+
+t("Settings language: older Obsidian without getLanguage() falls back to moment", () => {
+  assert.equal(i18n.currentStrings(), i18n.EN);
+});
+
+t("Settings text: no Chinese in the English strings, and every swatch has a name", () => {
+  const texts = (v) => (typeof v === "function" ? [v(1)] : typeof v === "string" ? [v] : Object.values(v).flatMap(texts));
+  assert.ok(texts(i18n.EN).every((s) => s && !/\p{Script=Han}/u.test(s)));
+  for (const p of colors.PALETTE) assert.ok(i18n.EN.swatches[p.id] && i18n.ZH_TW.swatches[p.id]);
 });
 
 console.log(`all tests passed: ${n}`);

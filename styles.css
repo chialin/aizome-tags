@@ -1,6 +1,8 @@
 /* Aizome Tags 設定頁。標籤本身的顏色由外掛依設定自動產生，不在這個檔案。 */
 .aizome-tags-settings { --aizome-tags-line: var(--background-modifier-border); }
-.aizome-tags-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
+.aizome-tags-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
+/* On a narrow screen the default color button moves below the intro when the text is long. */
+.aizome-tags-head > div { flex: 1 1 160px; }
 .aizome-tags-title { font-size: 1.15em; font-weight: 600; }
 .aizome-tags-muted { font-size: 0.85em; color: var(--text-muted); }
 .aizome-tags-default { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85em; color: var(--text-muted); }
@@ -12,7 +14,7 @@
   background: var(--background-primary); border: 1px solid var(--aizome-tags-line); border-radius: 8px;
 }
 
-.aizome-tags-grid { display: grid; grid-template-columns: minmax(0, 1fr) 120px 150px auto; gap: 12px; align-items: center; }
+.aizome-tags-grid { display: grid; grid-template-columns: minmax(0, 1fr) 140px 150px auto; gap: 12px; align-items: center; }
 .aizome-tags-colhead { font-size: 0.8em; color: var(--text-muted); letter-spacing: 0.04em; padding-bottom: 4px; }
 .aizome-tags-rule { padding: 10px 0; border-top: 1px solid var(--aizome-tags-line); }
 .aizome-tags-names { width: 100%; }
